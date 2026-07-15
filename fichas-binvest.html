@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas de Propiedades — Rafa García</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --navy-deep:#081627;
+    --navy-mid:#132a4d;
+    --gold:#c8a24a;
+    --gold-light:#e4c878;
+    --cream:#f6f3ea;
+    --line:#24365a;
+    --text-soft:#c7d0e0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--navy-deep);
+    color:var(--cream);
+    font-family:'Outfit',sans-serif;
+    min-height:100vh;
+  }
+  header{
+    padding:28px 24px 20px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-deep) 100%);
+  }
+  header h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:26px;
+    margin:0 0 4px;
+    color:var(--gold-light);
+    letter-spacing:.3px;
+  }
+  header p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--text-soft);
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:22px 20px 60px;
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    gap:22px;
+  }
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;}
+  }
+  .panel{
+    background:var(--navy);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px;
+  }
+  .panel h2{
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    font-weight:600;
+    margin:0 0 12px;
+    color:var(--gold-light);
+  }
+  .controls-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  input[type="text"], textarea{
+    background:var(--navy-mid);
+    border:1px solid var(--line);
+    color:var(--cream);
+    border-radius:7px;
+    padding:9px 12px;
+    font-family:'Outfit',sans-serif;
+    font-size:13.5px;
+    outline:none;
+  }
+  input[type="text"]:focus, textarea:focus{border-color:var(--gold);}
+  #search{flex:1;min-width:160px;}
+  .chip{
+    background:var(--navy-mid);
+    border:1px solid var(--line);
+    color:var(--text-soft);
+    padding:7px 13px;
+    border-radius:20px;
+    font-size:12.5px;
+    cursor:pointer;
+    user-select:none;
+    transition:.15s;
+  }
+  .chip:hover{border-color:var(--gold);}
+  .chip.active{
+    background:var(--gold);
+    color:var(--navy-deep);
+    border-color:var(--gold);
+    font-weight:600;
+  }
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .group{
+    margin-bottom:16px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .group-head{
+    background:var(--navy-mid);
+    padding:9px 12px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    cursor:pointer;
+  }
+  .group-head strong{
+    font-size:13.5px;
+    color:var(--gold-light);
+    flex:1;
+  }
+  .group-head span{
+    font-size:11.5px;
+    color:var(--text-soft);
+  }
+  .group-body{padding:6px 8px;}
+  .card{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:9px 8px;
+    border-radius:6px;
+    font-size:12.8px;
+  }
+  .card:hover{background:rgba(200,162,74,0.07);}
+  .card input[type="checkbox"]{margin-top:3px;accent-color:var(--gold);}
+  .card .info b{color:var(--cream);font-size:13.3px;}
+  .card .info .meta{color:var(--text-soft);margin-top:2px;line-height:1.5;}
+  .tour-link{color:var(--gold-light);text-decoration:none;font-weight:600;}
+  .tour-link:hover{text-decoration:underline;}
+  .tag{
+    display:inline-block;
+    font-size:10.5px;
+    padding:1px 7px;
+    border-radius:10px;
+    margin-left:6px;
+    border:1px solid var(--line);
+  }
+  .tag.venta{color:#8fd19e;border-color:#2f5c3d;}
+  .tag.rentado{color:#e29a9a;border-color:#5c3232;}
+  .tag.mix{color:var(--gold-light);border-color:#5c4d23;}
+  checkbox-label{cursor:pointer;}
+  input[type="checkbox"].select-all{accent-color:var(--gold);}
+  .footer-panel{
+    position:sticky;
+    top:16px;
+  }
+  .field{margin-bottom:12px;}
+  .field label{
+    display:block;
+    font-size:12px;
+    color:var(--text-soft);
+    margin-bottom:5px;
+  }
+  .field input[type="text"]{width:100%;}
+  #selectedCount{
+    color:var(--gold-light);
+    font-weight:600;
+  }
+  .btn{
+    border:none;
+    border-radius:7px;
+    padding:10px 16px;
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy-deep);}
+  .btn-gold:hover{background:var(--gold-light);}
+  .btn-outline{
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+  }
+  .btn-outline:hover{background:rgba(200,162,74,0.12);}
+  .btn-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+  #preview{
+    width:100%;
+    min-height:340px;
+    resize:vertical;
+    line-height:1.5;
+    white-space:pre-wrap;
+  }
+  .hint{font-size:11.5px;color:var(--text-soft);margin-top:8px;}
+  .empty{
+    padding:30px 10px;
+    text-align:center;
+    color:var(--text-soft);
+    font-size:13px;
+  }
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+  .toast{
+    position:fixed;
+    bottom:22px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--gold);
+    color:var(--navy-deep);
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+    z-index:99;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fichas de Propiedades</h1>
+  <p>Rafa García · Selecciona una o varias propiedades (por torre o de forma individual) y genera el informe listo para enviar</p>
+</header>
+
+<div class="wrap">
+
+  <!-- LEFT: SELECTION -->
+  <div class="panel">
+    <h2>Inventario</h2>
+    <div class="controls-row">
+      <input type="text" id="search" placeholder="Buscar por nombre, dirección o tipo…">
+    </div>
+    <div class="chips" id="groupChips"></div>
+    <div id="groupsContainer"></div>
+  </div>
+
+  <!-- RIGHT: MESSAGE OUTPUT -->
+  <div class="panel footer-panel">
+    <p><span id="selectedCount">0</span> propiedad(es) seleccionada(s)</p>
+
+    <div class="btn-row">
+      <button class="btn btn-gold" id="generateBtn">Generar informe</button>
+      <button class="btn btn-outline" id="clearBtn">Limpiar selección</button>
+    </div>
+
+    <div class="field" style="margin-top:16px;">
+      <label>Vista previa (editable antes de enviar)</label>
+      <textarea id="preview" placeholder="Selecciona propiedades y presiona “Generar informe”…"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-gold" id="copyBtn">Copiar mensaje</button>
+      <button class="btn btn-outline" id="waBtn">Enviar por WhatsApp</button>
+    </div>
+    <p class="hint">“Enviar por WhatsApp” abre el mensaje listo para que elijas el contacto o grupo al que se lo mandarás.</p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Copiado al portapapeles</div>
+
+<script>
+const DATA = [
+  {n:"Altavista Casa 181", g:"Altavista Residencial", d:"Altavista Poniente 450, Altavista Residencial, Zapopan, Jal., México", e:"En Venta", t:"Casa en Coto", pv:4733000, pr:null, rec:3, ban:2, mb:1, est:"2", ai:null, at:null, ag:null, m2:136.88, rvN:"Altavista interior 181", rvU:"https://my.matterport.com/show/?m=5zJ8zzxYNgp"},
+  {n:"Altivez D9", g:"Altivez Chapalita", d:"ALTIVEZ CHAPALITA, Juan Bernardino #232, Chapalita, Guadalajara, Jalisco, México", e:"Rentado", t:"Departamento", pv:8252000, pr:24000, rec:2, ban:2, mb:null, est:"2", ai:null, at:null, ag:null, m2:134.05, rvN:"Altivez Dep 9D", rvU:"https://my.matterport.com/show/?m=zyei6gMNEPn"},
+  {n:"Coto Abedul, Casa 54", g:"Coto Abedul", d:"Av. de la Primavera 1818, Zapopan, Jalisco, México", e:"En Venta", t:"Casa en Coto", pv:8381500, pr:null, rec:5, ban:4, mb:1, est:"2", ai:null, at:28.26, ag:null, m2:242.0, rvN:"Abedul Casa 54", rvU:"https://my.matterport.com/show/?m=LLy3B7TZr1H"},
+  {n:"Coto Cedros, Casa 78", g:"Coto Cedros", d:"Paseo de la Estrella 3555, Zapopan, Jalisco, México", e:"En Venta", t:"Casa en Coto", pv:9146000, pr:null, rec:5, ban:5, mb:0, est:"2", ai:null, at:null, ag:null, m2:365.9, rvN:"Coto Cedros interior 78", rvU:"https://my.matterport.com/show/?m=pq1P9TtRx6q"},
+  {n:"Coto Cedros, Casa 79", g:"Coto Cedros", d:"Paseo de la Estrella 3555, Zapopan, Jalisco, México", e:"En Venta", t:"Casa en Coto", pv:9146000, pr:null, rec:5, ban:5, mb:null, est:"2", ai:null, at:null, ag:null, m2:356.88, rvN:"Coto Cedros casa 79", rvU:"https://my.matterport.com/show/?m=7Ay7Kkec4Db"},
+  {n:"Torre Bohema 2 (102) Tipo estudio", g:"Torre Bohema", d:"Torre Bohema, Palma Real, Palma Real I, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:4174500, pr:null, rec:null, ban:1, mb:null, est:"1", ai:null, at:null, ag:34.49, m2:96.45, rvN:"Torre Bohema Dep 102", rvU:"https://my.matterport.com/show/?m=jPBeToTDpq5"},
+  {n:"Torre Bohema 3 (103)", g:"Torre Bohema", d:"Torre Bohema, Palma Real, Palma Real I, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:6529000, pr:null, rec:2, ban:2, mb:1, est:"2", ai:null, at:null, ag:55.77, m2:162.27, rvN:"Torre Bohema Dep 103", rvU:"https://my.matterport.com/show/?m=eHPMq5mr2dW"},
+  {n:"Torre Bohema 7 (203)", g:"Torre Bohema", d:"Torre Bohema, Palma Real, Palma Real I, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:5576500, pr:null, rec:2, ban:2, mb:1, est:"2", ai:null, at:null, ag:null, m2:108.0, rvN:"Torre Bohema Dep 203", rvU:"https://my.matterport.com/show/?m=7Ho8N3bJ5j2"},
+  {n:"Torre Bohema 11 (303)", g:"Torre Bohema", d:"Torre Bohema, Palma Real, Palma Real I, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:5637000, pr:null, rec:2, ban:2, mb:1, est:"2", ai:null, at:null, ag:null, m2:107.98, rvN:"Bohema Dep #303", rvU:"https://my.matterport.com/show/?m=L7JnZjqJLna"},
+  {n:"Torre Bohema 15 (307)", g:"Torre Bohema", d:"Torre Bohema, Palma Real, Palma Real I, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:5176000, pr:null, rec:2, ban:2, mb:null, est:"2", ai:null, at:null, ag:null, m2:102.18, rvN:"Torre Bohema Dep 307", rvU:"https://my.matterport.com/show/?m=MfmRmmxJio6"},
+  {n:"Torre Bohema 18 (403)", g:"Torre Bohema", d:"Torre Bohema, Palma Real, Palma Real I, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:5686500, pr:null, rec:2, ban:2, mb:1, est:"2", ai:null, at:null, ag:null, m2:107.98, rvN:"Torre Bohema Dep 403", rvU:"https://my.matterport.com/show/?m=nsKCSEodaD3"},
+  {n:"Torre Bohema 22 (407)", g:"Torre Bohema", d:"Torre Bohema, Palma Real, Palma Real I, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:5216000, pr:null, rec:2, ban:2, mb:null, est:"2", ai:null, at:null, ag:null, m2:102.18, rvN:"Torre Bohema Dep 407", rvU:"https://my.matterport.com/show/?m=AvMviowgmiK"},
+  {n:"Torre Bohema 25 (503)", g:"Torre Bohema", d:"Torre Bohema, Palma Real, Palma Real I, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:5716000, pr:null, rec:2, ban:2, mb:1, est:"1", ai:null, at:null, ag:null, m2:99.25, rvN:"Torre Bohema Dep 503", rvU:"https://my.matterport.com/show/?m=tS4Th2A9Sp3"},
+  {n:"Torre Otero 6200 Loft 05", g:"Torre Otero", d:"Av. Mariano Otero 6200, Mariano Otero, Zapopan, Jal., México", e:"En Venta", t:"Departamento", pv:7641500, pr:null, rec:3, ban:2, mb:1, est:"2", ai:null, at:null, ag:null, m2:191.77, rvN:"Torre Otero PH 5", rvU:"https://my.matterport.com/show/?m=BNj8pt1nf9y"},
+  {n:"Torre Otero 6200 Loft 13", g:"Torre Otero", d:"Av. Mariano Otero 6200, Mariano Otero, Zapopan, Jal., México", e:"En Venta", t:"Departamento", pv:7861000, pr:null, rec:3, ban:2, mb:1, est:"2", ai:null, at:null, ag:null, m2:191.77, rvN:"Torre Otero 13 PH", rvU:"https://my.matterport.com/show/?m=SyFsVvDDVRR"},
+  {n:"Torre Otero 6200 15-B", g:"Torre Otero", d:"Av. Mariano Otero 6200, Mariano Otero, Zapopan, Jal., México", e:"En Venta", t:"Departamento", pv:5127000, pr:null, rec:3, ban:2, mb:0, est:"2", ai:null, at:null, ag:null, m2:123.02, rvN:"Torre Otero Dep 15B", rvU:"https://my.matterport.com/show/?m=fN8xicGhAwJ"},
+  {n:"Torre Otero 18-C", g:"Torre Otero", d:"Av. Mariano Otero 6200, Mariano Otero, Zapopan, Jal., México", e:"En Venta", t:"Departamento", pv:5323500, pr:null, rec:2, ban:2, mb:1, est:"2", ai:null, at:null, ag:null, m2:128.56, rvN:"Torre Otero Dep 18C", rvU:"https://my.matterport.com/show/?m=hgZmsCBpwBN"},
+  {n:"Torre Otero 6200 20-B", g:"Torre Otero", d:"Avenida Mariano Otero 6200, Mariano Otero, Zapopan, Jal., México", e:"Rentado", t:"Departamento", pv:null, pr:null, rec:null, ban:null, mb:null, est:"2", ai:null, at:63.42, ag:null, m2:216.33, rvN:null, rvU:null},
+  {n:"Nerea 200 Dep 8", g:"Nerea 200", d:"Mar Caribe 1429, Country Club, Guadalajara, Jal., México", e:"Rentado", t:"Departamento", pv:18749500, pr:55000, rec:3, ban:4, mb:null, est:"3", ai:null, at:28.66, ag:null, m2:309.0, rvN:"Nerea 200 Dep #8", rvU:"https://my.matterport.com/show/?m=ZLDxxFPGRPz"},
+  {n:"The Landmark 3103", g:"The Landmark", d:"The Landmark Guadalajara, Plaza Corporativa, Paseo de Los Virreyes, Puerta de Hierro, Zapopan, Jalisco, México", e:"Rentado", t:"Departamento", pv:19295500, pr:null, rec:2, ban:3, mb:1, est:"2 (sótano 2, cajón 277, 284)", ai:null, at:null, ag:null, m2:172.0, rvN:"Landmark 3103", rvU:"https://my.matterport.com/show/?m=m9FfsKUxTGi"},
+  {n:"The Landmark 3203", g:"The Landmark", d:"The Landmark Guadalajara, Plaza Corporativa, Paseo de los Virreyes, Puerta de Hierro, Zapopan, Jal., México", e:"Venta / Renta", t:"Departamento", pv:null, pr:61900, rec:null, ban:null, mb:null, est:"2 (sótano 1, cajón 64, 62)", ai:null, at:null, ag:null, m2:null, rvN:null, rvU:null},
+  {n:"The Landmark PH1", g:"The Landmark", d:"The Landmark Guadalajara, Plaza Corporativa, Paseo de los Virreyes, Puerta de Hierro, Zapopan, Jal., México", e:"Rentado", t:"Departamento", pv:null, pr:120000, rec:3, ban:4, mb:1, est:"4 (sótano 1, cajón 39,40,89,90)", ai:null, at:null, ag:null, m2:318.0, rvN:"Landmark PH 01", rvU:"https://my.matterport.com/show/?m=5UidmKRFPhy"},
+  {n:"The Landmark PH3", g:"The Landmark", d:"The Landmark Guadalajara, Plaza Corporativa, Paseo de Los Virreyes, Puerta de Hierro, Zapopan, Jalisco, México", e:"En Venta", t:"Departamento", pv:41261000, pr:null, rec:3, ban:4, mb:1, est:"3 (sótano 1, cajón 32,34,60)", ai:null, at:null, ag:null, m2:348.0, rvN:"Landmark PH3", rvU:"https://my.matterport.com/show/?m=UhxTzVNRK8a"}
+];
+
+const fmtMoney = n => n===null || n===undefined ? null : new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n);
+
+// ---- build groups (solo disponibles: se excluyen vendidas/rentadas) ----
+const groups = {};
+DATA.forEach((p,i)=>{ p._id=i; });
+DATA.filter(p=>p.e!=="Rentado").forEach(p=>{ (groups[p.g] = groups[p.g]||[]).push(p); });
+const priceOf = p => p.pv ? p.pv : (p.pr ? p.pr : Infinity);
+Object.keys(groups).forEach(g=> groups[g].sort((a,b)=> priceOf(a)-priceOf(b)));
+const groupNames = Object.keys(groups);
+
+const groupsContainer = document.getElementById('groupsContainer');
+const groupChips = document.getElementById('groupChips');
+
+function estadoTag(e){
+  if(e==="En Venta") return `<span class="tag venta">En venta</span>`;
+  if(e==="Rentado") return `<span class="tag rentado">Rentado</span>`;
+  return `<span class="tag mix">${e}</span>`;
+}
+
+function renderGroups(filterText, activeGroup){
+  groupsContainer.innerHTML = '';
+  const ft = (filterText||'').toLowerCase().trim();
+  let anyVisible = false;
+
+  groupNames.forEach(gName=>{
+    if(activeGroup && activeGroup!=='Todos' && activeGroup!==gName) return;
+    const items = groups[gName].filter(p=>{
+      if(!ft) return true;
+      return (p.n+' '+p.d+' '+p.t).toLowerCase().includes(ft);
+    });
+    if(items.length===0) return;
+    anyVisible = true;
+
+    const groupDiv = document.createElement('div');
+    groupDiv.className='group';
+
+    const head = document.createElement('div');
+    head.className='group-head';
+    const allChecked = items.every(p=>selected.has(p._id));
+    head.innerHTML = `
+      <input type="checkbox" class="select-all" data-group="${gName}" ${allChecked?'checked':''}>
+      <strong>${gName}</strong>
+      <span>${items.length} propiedad${items.length>1?'es':''}</span>
+    `;
+    groupDiv.appendChild(head);
+
+    const body = document.createElement('div');
+    body.className='group-body';
+
+    items.forEach(p=>{
+      const card = document.createElement('label');
+      card.className='card';
+      const recBit = p.rec ? `${p.rec} rec` : null;
+      const banBit = p.ban ? `${p.ban} baños${p.mb?` + medio`:''}` : null;
+      const m2Bit = p.m2 ? `${p.m2} m²` : null;
+      const metaLine = [recBit, banBit, m2Bit].filter(Boolean).join(' · ');
+      const priceBit = p.pv ? fmtMoney(p.pv) : (p.pr ? fmtMoney(p.pr)+' / mes' : 'Precio a consultar');
+      const tourBit = p.rvU ? `<div class="meta"><a href="${p.rvU}" target="_blank" rel="noopener" class="tour-link" onclick="event.stopPropagation()">Ver recorrido virtual ↗</a></div>` : `<div class="meta" style="opacity:.6;">Sin recorrido virtual</div>`;
+      card.innerHTML = `
+        <input type="checkbox" class="item-check" data-id="${p._id}" ${selected.has(p._id)?'checked':''}>
+        <div class="info">
+          <b>${p.n}</b> ${estadoTag(p.e)}
+          <div class="meta">${p.t} · ${metaLine || 'ver detalle'}</div>
+          <div class="meta">${priceBit}</div>
+          ${tourBit}
+        </div>
+      `;
+      body.appendChild(card);
+    });
+
+    groupDiv.appendChild(body);
+    groupsContainer.appendChild(groupDiv);
+  });
+
+  if(!anyVisible){
+    groupsContainer.innerHTML = `<div class="empty">No se encontraron propiedades con ese criterio.</div>`;
+  }
+
+  // wire events
+  groupsContainer.querySelectorAll('.item-check').forEach(cb=>{
+    cb.addEventListener('change', e=>{
+      const id = parseInt(e.target.dataset.id);
+      if(e.target.checked) selected.add(id); else selected.delete(id);
+      updateCount();
+      renderGroups(document.getElementById('search').value, currentActiveGroup);
+    });
+  });
+  groupsContainer.querySelectorAll('.select-all').forEach(cb=>{
+    cb.addEventListener('change', e=>{
+      const gName = e.target.dataset.group;
+      const items = groups[gName];
+      if(e.target.checked){ items.forEach(p=>selected.add(p._id)); }
+      else{ items.forEach(p=>selected.delete(p._id)); }
+      updateCount();
+      renderGroups(document.getElementById('search').value, currentActiveGroup);
+    });
+  });
+}
+
+function renderChips(){
+  groupChips.innerHTML = '';
+  const all = document.createElement('div');
+  all.className = 'chip'+(currentActiveGroup==='Todos'?' active':'');
+  all.textContent = 'Todos';
+  all.addEventListener('click',()=>{ currentActiveGroup='Todos'; renderChips(); renderGroups(document.getElementById('search').value, currentActiveGroup); });
+  groupChips.appendChild(all);
+
+  groupNames.forEach(gName=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip'+(currentActiveGroup===gName?' active':'');
+    chip.textContent = gName;
+    chip.addEventListener('click',()=>{ currentActiveGroup=gName; renderChips(); renderGroups(document.getElementById('search').value, currentActiveGroup); });
+    groupChips.appendChild(chip);
+  });
+}
+
+let selected = new Set();
+let currentActiveGroup = 'Todos';
+
+function updateCount(){
+  document.getElementById('selectedCount').textContent = selected.size;
+}
+
+document.getElementById('search').addEventListener('input', e=>{
+  renderGroups(e.target.value, currentActiveGroup);
+});
+
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  selected.clear();
+  updateCount();
+  renderGroups(document.getElementById('search').value, currentActiveGroup);
+  document.getElementById('preview').value='';
+});
+
+function buildFicha(p){
+  const lines = [];
+  lines.push(`📍 *${p.n}*`);
+  lines.push(`Ubicación: ${p.d}`);
+  lines.push(`Tipo: ${p.t} — ${p.e}`);
+
+  const cuartos = [];
+  if(p.rec) cuartos.push(`${p.rec} recámara${p.rec>1?'s':''}`);
+  if(p.ban) cuartos.push(`${p.ban} baño${p.ban>1?'s':''}`);
+  if(p.mb) cuartos.push(`${p.mb} medio baño${p.mb>1?'s':''}`);
+  if(cuartos.length) lines.push(cuartos.join(' · '));
+
+  if(p.est) lines.push(`Estacionamiento: ${p.est}`);
+
+  const areas = [];
+  if(p.ai) areas.push(`Interior ${p.ai} m²`);
+  if(p.at) areas.push(`Terraza ${p.at} m²`);
+  if(p.ag) areas.push(`Jardín ${p.ag} m²`);
+  if(p.m2) areas.push(`Total ${p.m2} m²`);
+  if(areas.length) lines.push(`Superficie: ${areas.join(' · ')}`);
+
+  if(p.pv) lines.push(`Precio de venta: ${fmtMoney(p.pv)}`);
+  if(p.pr) lines.push(`Precio de renta: ${fmtMoney(p.pr)} / mes`);
+
+  if(p.rvU) lines.push(`Recorrido virtual: ${p.rvU}`);
+
+  return lines.join('\n');
+}
+
+document.getElementById('generateBtn').addEventListener('click', ()=>{
+  const ids = Array.from(selected);
+  if(ids.length===0){
+    document.getElementById('preview').value = 'Selecciona al menos una propiedad de la lista.';
+    return;
+  }
+  const props = ids.map(id=>DATA[id]);
+  const saludo = `Hola,`;
+  const plural = props.length>1;
+
+  let msg = `${saludo} nos solicitaste información ${plural ? 'de las siguientes propiedades' : 'de la siguiente propiedad'}, y con gusto te comparto los detalles a continuación:\n\n`;
+
+  msg += props.map(buildFicha).join('\n\n———\n\n');
+
+  msg += `\n\nQuedo a tus órdenes para cualquier duda o para agendar una visita.\n\nRafa García\nGerente Comercial`;
+
+  document.getElementById('preview').value = msg;
+});
+
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  const text = document.getElementById('preview').value;
+  if(!text){ return; }
+  navigator.clipboard.writeText(text).then(()=>{
+    showToast('Copiado al portapapeles');
+  }).catch(()=>{
+    const ta = document.getElementById('preview');
+    ta.select();
+    document.execCommand('copy');
+    showToast('Copiado al portapapeles');
+  });
+});
+
+document.getElementById('waBtn').addEventListener('click', ()=>{
+  const text = document.getElementById('preview').value;
+  if(!text){ showToast('Genera el informe primero'); return; }
+  const url = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+});
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+renderChips();
+renderGroups('', 'Todos');
+updateCount();
+</script>
+
+</body>
+</html>
